@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrderBook: Matching Engine | Usman Aslam</title><meta name="description" content="Limit order matching engine with price-time priority, partial fills, self-trade prevention and an HTTP API.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{background:#131723;color:#e6e9f2;font:16px/1.7 Poppins,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#4f9dff;text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:22px 20px}
+.top b{font-weight:800;letter-spacing:1px;color:#fff}
+.hero{max-width:980px;margin:10px auto 0;padding:0 20px}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.2;color:#fff;margin:6px 0 12px}
+.lead{color:#aab2c8;font-size:1.08rem;max-width:760px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tags span{font-size:.78rem;padding:3px 12px;border-radius:999px;background:rgba(79,157,255,.14);border:1px solid #2a3350}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 26px}.btns a{padding:10px 20px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid #2a3350;color:#e6e9f2}
+.btns a.p{background:linear-gradient(90deg,#4f9dff,#8b5cf6);border:0;color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:980px;margin:0 auto;padding:0 20px}
+.gal img{width:100%;border-radius:14px;border:1px solid #2a3350;display:block;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+main{max-width:980px;margin:34px auto;padding:0 20px;display:grid;grid-template-columns:2fr 1fr;gap:34px}
+section h2{font-size:1.25rem;color:#fff;margin:26px 0 8px}section h2:first-child{margin-top:0}
+p,ul,ol,pre{margin:0 0 14px;color:#c4cadb}ul,ol{padding-left:22px}
+code{background:#1d2335;padding:1px 6px;border-radius:6px;font-size:.88em;color:#a5d6ff}
+pre{background:#0d1117;border:1px solid #2a3140;border-radius:12px;padding:14px 16px;overflow:auto;font-size:.88rem;color:#e6e9f2}
+aside .box{background:#1b2133;border:1px solid #2a3350;border-radius:16px;padding:18px 20px;margin-bottom:16px}
+aside h3{font-size:.8rem;letter-spacing:1.2px;text-transform:uppercase;color:#8b93ab;margin-bottom:8px}
+.big{font-size:1.6rem;font-weight:800;color:#3fb950}
+footer{text-align:center;padding:28px;border-top:1px solid #2a3350;color:#8b93ab;font-size:.88rem}
+@media(max-width:760px){main{grid-template-columns:1fr}}</style></head><body>
+<div class="top"><b>USMAN ASLAM</b><a href="https://usmanaslam402.github.io/#projects">&larr; All projects</a></div>
+<header class="hero"><h1>OrderBook: Matching Engine</h1><p class="lead">Limit order matching engine with price-time priority, partial fills, self-trade prevention and an HTTP API.</p><div class="tags"><span>Node.js</span><span>REST</span></div>
+<div class="btns"><a class="p" href="https://github.com/usmanaslam402/orderbook-otc">View source on GitHub</a><a href="https://usmanaslam402.github.io/">Portfolio home</a></div></header>
+<div class="gal"><img src="https://usmanaslam402.github.io/images/orderbook-otc-1.jpg" alt="OrderBook: Matching Engine preview 1"><img src="https://usmanaslam402.github.io/images/orderbook-otc-2.jpg" alt="OrderBook: Matching Engine preview 2"></div>
+<main><section><h2>Overview</h2>
+<p>A limit order matching engine with a small HTTP API. It is the core of a trading desk: traders post buy and sell orders, the engine pairs them up, and the book shows what is left.</p>
+<h2>Matching rules</h2>
+<ul><li>Orders match by price first, then by arrival time.</li><li>A trade executes at the resting order&#x27;s price, so a buyer willing to pay 102 who meets a seller at 100 pays 100.</li><li>A large order sweeps several price levels and any unfilled quantity rests on the book as a new order.</li><li>If a trader&#x27;s new order would match their own resting order, the resting one is cancelled instead of trading. This prevents wash trades.</li><li>Only the owner of an order can cancel it.</li></ul>
+<h2>API</h2>
+<p>| Method | Path | Body | Result | |---|---|---|---| | POST | <code>/orders</code> | <code>{trader, side, price, qty}</code> | the order and any fills | | DELETE | <code>/orders/:id</code> | <code>{trader}</code> | the cancelled order | | GET | <code>/book</code> | | aggregated bids and asks | | GET | <code>/trades</code> | | the last 50 trades |</p>
+<pre>npm start
+curl -X POST localhost:3000/orders -d &#x27;{&quot;trader&quot;:&quot;ana&quot;,&quot;side&quot;:&quot;sell&quot;,&quot;price&quot;:2000,&quot;qty&quot;:2}&#x27;
+curl -X POST localhost:3000/orders -d &#x27;{&quot;trader&quot;:&quot;ben&quot;,&quot;side&quot;:&quot;buy&quot;,&quot;price&quot;:2000,&quot;qty&quot;:1}&#x27;
+curl localhost:3000/book</pre>
+<h2>Tests</h2>
+<pre>npm test</pre>
+<p>Needs Node 20 or later and has no dependencies. State lives in memory, so restarting the server clears the book.</p></section>
+<aside><div class="box"><h3>Tests</h3><div class="big">8 passing</div><p style="margin:6px 0 0;font-size:.88rem">Output captured from a real run of the project's test suite.</p></div>
+<div class="box"><h3>Stack</h3><p style="margin:0">Node.js, REST</p></div>
+<div class="box"><h3>Status</h3><p style="margin:0;font-size:.9rem">Learning and portfolio project. Not audited and not for production use.</p></div></aside></main>
+<footer>&copy; 2026 Usman Aslam. All rights reserved.</footer></body></html>
