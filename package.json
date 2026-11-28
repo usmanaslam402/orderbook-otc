@@ -1,0 +1,11 @@
+{
+  "name": "orderbook-otc",
+  "version": "1.0.0",
+  "description": "Limit order matching engine with price-time priority and a small HTTP API",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
